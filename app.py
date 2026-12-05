@@ -87,4 +87,8 @@ with gr.Blocks() as demo:
     )
     clear_btn.click(lambda: [], outputs=[chatbot])
 
-demo.launch(theme=gr.themes.Soft(), share=False, inline=True, debug=True)
+demo.launch(
+    theme=gr.themes.Soft(),
+    server_name="0.0.0.0",
+    server_port=int(os.environ.get("PORT", 7860)),
+)
